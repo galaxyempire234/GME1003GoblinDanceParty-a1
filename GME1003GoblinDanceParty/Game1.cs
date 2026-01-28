@@ -129,7 +129,7 @@ namespace GME1003GoblinDanceParty
 
         protected override void Draw(GameTime gameTime)
         {
-            GraphicsDevice.Clear(Color.CornflowerBlue);
+            GraphicsDevice.Clear(Color.Black);
 
             
             _spriteBatch.Begin();
