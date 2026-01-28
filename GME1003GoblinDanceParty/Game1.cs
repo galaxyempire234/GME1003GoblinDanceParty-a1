@@ -51,6 +51,7 @@ namespace GME1003GoblinDanceParty
             _starsY = new List<int>();  //stars Y coordinate
             _starsColours = new List<Color>(); // stars colours
             _starsSize = new List<float>(); // stars size
+            _starsTransparency = new List<float>(); // stars transparency
 
             _starColor = new Color(128 + _rng.Next(0,129), 128 + _rng.Next(0, 129), 128 + _rng.Next(0, 129));                   //this is a "relatively" easy way to create random colors
             _starScale = _rng.Next(50, 100) / 200f; //this will affect the size of the stars
@@ -82,6 +83,10 @@ namespace GME1003GoblinDanceParty
             }
 
             //ToDo: List of transparency values
+            for (int i = 0; i < _numStars; i++)
+            {
+                _starsTransparency.Add(_rng.Next(25, 101) / 100f);
+            }
 
             //ToDo: List of rotation values
 
@@ -134,7 +139,7 @@ namespace GME1003GoblinDanceParty
                 _spriteBatch.Draw(_starSprite, 
                     new Vector2(_starsX[i], _starsY[i]),    //set the star position
                     null,                                   //ignore this
-                    _starsColours[i] * _starTransparency,         //set colour and transparency
+                    _starsColours[i] * _starsTransparency[i],         //set colour and transparency
                     _starRotation,                          //set rotation
                     new Vector2(_starSprite.Width / 2, _starSprite.Height / 2), //ignore this
                     new Vector2(_starsSize[i], _starsSize[i]),    //set scale (same number 2x)
