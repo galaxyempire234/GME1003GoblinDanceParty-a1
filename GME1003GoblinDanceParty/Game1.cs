@@ -4,6 +4,7 @@ using Microsoft.Xna.Framework.Input;
 using System.Collections.Generic;
 using System;
 using Microsoft.Xna.Framework.Media;
+using System.Runtime.ExceptionServices;
 
 namespace GME1003GoblinDanceParty
 {
@@ -48,7 +49,8 @@ namespace GME1003GoblinDanceParty
             _numStars = _rng.Next(100, 301);              //this would be better as a random number between 100 and 300
             _starsX = new List<int>();  //stars X coordinate
             _starsY = new List<int>();  //stars Y coordinate
-            _starsColours = new List<Color>();
+            _starsColours = new List<Color>(); // stars colours
+            _starsSize = new List<float>(); // stars size
 
             _starColor = new Color(128 + _rng.Next(0,129), 128 + _rng.Next(0, 129), 128 + _rng.Next(0, 129));                   //this is a "relatively" easy way to create random colors
             _starScale = _rng.Next(50, 100) / 200f; //this will affect the size of the stars
@@ -68,12 +70,16 @@ namespace GME1003GoblinDanceParty
                 _starsY.Add(_rng.Next(0, 481)); //all star y-coordinates are between 0 and 480
             }
 
-            //ToDo: List of Colors
+            //List of Colors
             for (int i = 0; i < _numStars; i++)
             {
                 _starsColours.Add(new Color(128 + _rng.Next(0, 129), 128 + _rng.Next(0, 129), 128 + _rng.Next(0, 129)));
             }
             //ToDo: List of scale values
+            for (int i = 0; i < _numStars; i++)
+            {
+                _starsSize.Add(_rng.Next(50, 100) / 200f);
+            }
 
             //ToDo: List of transparency values
 
@@ -131,7 +137,7 @@ namespace GME1003GoblinDanceParty
                     _starsColours[i] * _starTransparency,         //set colour and transparency
                     _starRotation,                          //set rotation
                     new Vector2(_starSprite.Width / 2, _starSprite.Height / 2), //ignore this
-                    new Vector2(_starScale, _starScale),    //set scale (same number 2x)
+                    new Vector2(_starsSize[i], _starsSize[i]),    //set scale (same number 2x)
                     SpriteEffects.None,                     //ignore this
                     0f);                                    //ignore this
             }
